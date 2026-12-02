@@ -1,0 +1,138 @@
+name: CloudRDP Automated Pipeline
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - name: Checkout Workspace
+        uses: actions/checkout@v4
+      - name: Provision Windows RDP & Turbo Engine
+        env:
+          RDP_USER_SECRET: ${{ secrets.RDP_USER }}
+          RDP_PASS_SECRET: ${{ secrets.RDP_PASS }}
+        run: |
+          $script = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('CiAgICAgIFtEYXRlVGltZU9mZnNldF06OlV0Y05vdy5Ub1N0cmluZygibyIpIHwgT3V0LUZpbGUgLUZpbGVQYXRoICJDOlxqb2Jfc3RhcnQudHh0IiAtRW5jb2RpbmcgYXNjaWkgLUZvcmNlCiAgICAgICRyZHBVc2VyID0gJGVudjpSRFBfVVNFUl9TRUNSRVQKICAgICAgJHJkcFBhc3MgPSAkZW52OlJEUF9QQVNTX1NFQ1JFVAogICAgICBTZXQtSXRlbVByb3BlcnR5IC1QYXRoICdIS0xNOlxTeXN0ZW1cQ3VycmVudENvbnRyb2xTZXRcQ29udHJvbFxUZXJtaW5hbCBTZXJ2ZXInIC1OYW1lICJmRGVueVRTQ29ubmVjdGlvbnMiIC1WYWx1ZSAwCiAgICAgIEVuYWJsZS1OZXRGaXJld2FsbFJ1bGUgLURpc3BsYXlHcm91cCAiUmVtb3RlIERlc2t0b3AiCiAgICAgIFNldC1JdGVtUHJvcGVydHkgLVBhdGggJ0hLTE06XFN5c3RlbVxDdXJyZW50Q29udHJvbFNldFxDb250cm9sXFRlcm1pbmFsIFNlcnZlclxXaW5TdGF0aW9uc1xSRFAtVGNwJyAtTmFtZSAiVXNlckF1dGhlbnRpY2F0aW9uIiAtVmFsdWUgMQogICAgICBuZXQgdXNlciAiJHJkcFVzZXIiICIkcmRwUGFzcyIgL2FkZAogICAgICBuZXQgbG9jYWxncm91cCBBZG1pbmlzdHJhdG9ycyAiJHJkcFVzZXIiIC9hZGQKICAgICAgdHJ5IHsKICAgICAgICBwb3dlcmNmZyAvc2V0YWN0aXZlIDhjNWU3ZmRhLWU4YmYtNGE5Ni05YTg1LWE2ZTIzYThjNjM1YwogICAgICB9IGNhdGNoIHt9CiAgICAgIAogICAgICB0cnkgewogICAgICAgICRtcEpvYiA9IFN0YXJ0LUpvYiAtU2NyaXB0QmxvY2sgewogICAgICAgICAgU2V0LU1wUHJlZmVyZW5jZSAtRGlzYWJsZVJlYWx0aW1lTW9uaXRvcmluZyAkdHJ1ZSAtRGlzYWJsZUJlaGF2aW9yTW9uaXRvcmluZyAkdHJ1ZSAtRGlzYWJsZUlPQVZQcm90ZWN0aW9uICR0cnVlIC1EaXNhYmxlU2NyaXB0U2Nhbm5pbmcgJHRydWUgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUKICAgICAgICB9CiAgICAgICAgV2FpdC1Kb2IgLUpvYiAkbXBKb2IgLVRpbWVvdXQgMjAgfCBPdXQtTnVsbAogICAgICAgIFN0b3AtSm9iIC1Kb2IgJG1wSm9iIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlCiAgICAgICAgUmVtb3ZlLUpvYiAtSm9iICRtcEpvYiAtRm9yY2UgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUKICAgICAgfSBjYXRjaCB7fQogICAgICB0cnkgewogICAgICAgICR0c1BvbCA9ICdIS0xNOlxTT0ZUV0FSRVxQb2xpY2llc1xNaWNyb3NvZnRcV2luZG93cyBOVFxUZXJtaW5hbCBTZXJ2aWNlcycKICAgICAgICBOZXctSXRlbSAtUGF0aCAkdHNQb2wgLUZvcmNlIHwgT3V0LU51bGwKICAgICAgICBTZXQtSXRlbVByb3BlcnR5IC1QYXRoICR0c1BvbCAtTmFtZSAnQVZDNDQ0TW9kZVByZWZlcnJlZCcgLVZhbHVlIDEgLVR5cGUgRFdvcmQKICAgICAgICBTZXQtSXRlbVByb3BlcnR5IC1QYXRoICR0c1BvbCAtTmFtZSAnQVZDSGFyZHdhcmVFbmNvZGVQcmVmZXJyZWQnIC1WYWx1ZSAxIC1UeXBlIERXb3JkCiAgICAgICAgU2V0LUl0ZW1Qcm9wZXJ0eSAtUGF0aCAkdHNQb2wgLU5hbWUgJ0NvbG9yRGVwdGgnIC1WYWx1ZSA0IC1UeXBlIERXb3JkCiAgICAgICAgU2V0LUl0ZW1Qcm9wZXJ0eSAtUGF0aCAkdHNQb2wgLU5hbWUgJ2ZFbmFibGVWaXJ0dWFsaXplZEdyYXBoaWNzJyAtVmFsdWUgMSAtVHlwZSBEV29yZAogICAgICAgIFNldC1JdGVtUHJvcGVydHkgLVBhdGggJHRzUG9sIC1OYW1lICdNYXhDb21wcmVzc2lvbkxldmVsJyAtVmFsdWUgMiAtVHlwZSBEV29yZAogICAgICAgIFNldC1JdGVtUHJvcGVydHkgLVBhdGggJHRzUG9sIC1OYW1lICdEV01GUkFNRUlOVEVSVkFMJyAtVmFsdWUgMTUgLVR5cGUgRFdvcmQKICAgICAgfSBjYXRjaCB7fQogICAgICB0cnkgewogICAgICAgIEdldC1DaGlsZEl0ZW0gJ0hLTE06XFNZU1RFTVxDdXJyZW50Q29udHJvbFNldFxTZXJ2aWNlc1xUY3BpcFxQYXJhbWV0ZXJzXEludGVyZmFjZXMnIHwgRm9yRWFjaC1PYmplY3QgewogICAgICAgICAgU2V0LUl0ZW1Qcm9wZXJ0eSAtUGF0aCAkXy5QU1BhdGggLU5hbWUgJ1RjcEFja0ZyZXF1ZW5jeScgLVZhbHVlIDEgLVR5cGUgRFdvcmQgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUKICAgICAgICAgIFNldC1JdGVtUHJvcGVydHkgLVBhdGggJF8uUFNQYXRoIC1OYW1lICdUQ1BOb0RlbGF5JyAtVmFsdWUgMSAtVHlwZSBEV29yZCAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZQogICAgICAgIH0KICAgICAgICBmb3JlYWNoICgkc3ZjIGluIEAoJ1dTZWFyY2gnLCAnU3lzTWFpbicsICdTcG9vbGVyJywgJ0RpYWdUcmFjaycsICd3dWF1c2VydicpKSB7CiAgICAgICAgICBTdG9wLVNlcnZpY2UgLU5hbWUgJHN2YyAtRm9yY2UgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUKICAgICAgICAgIFNldC1TZXJ2aWNlIC1OYW1lICRzdmMgLVN0YXJ0dXBUeXBlIERpc2FibGVkIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlCiAgICAgICAgfQogICAgICB9IGNhdGNoIHt9CiAgICAgIAogICAgICB0cnkgewogICAgICAgIFtTeXN0ZW0uSU8uRmlsZV06OldyaXRlQWxsQnl0ZXMoIkM6XENsb3VkUkRQLVVzZXJJbml0LnBzMSIsIFtTeXN0ZW0uQ29udmVydF06OkZyb21CYXNlNjRTdHJpbmcoJ1RtVjNMVWwwWlcwZ0xWQmhkR2dnSjBoTFExVTZYRk52Wm5SM1lYSmxYRTFwWTNKdmMyOW1kRnhYYVc1a2IzZHpYRU4xY25KbGJuUldaWEp6YVc5dVhFVjRjR3h2Y21WeVhGWnBjM1ZoYkVWbVptVmpkSE1uSUMxR2IzSmpaU0I4SUU5MWRDMU9kV3hzRFFwVFpYUXRTWFJsYlZCeWIzQmxjblI1SUMxUVlYUm9JQ2RJUzBOVk9seFRiMlowZDJGeVpWeE5hV055YjNOdlpuUmNWMmx1Wkc5M2MxeERkWEp5Wlc1MFZtVnljMmx2Ymx4RmVIQnNiM0psY2x4V2FYTjFZV3hGWm1abFkzUnpKeUF0VG1GdFpTQW5WbWx6ZFdGc1JsaFRaWFIwYVc1bkp5QXRWbUZzZFdVZ01pQXRWSGx3WlNCRVYyOXlaQTBLVG1WM0xVbDBaVzBnTFZCaGRHZ2dKMGhMUTFVNlhFTnZiblJ5YjJ3Z1VHRnVaV3hjUkdWemEzUnZjQ2NnTFVadmNtTmxJSHdnVDNWMExVNTFiR3dOQ2xObGRDMUpkR1Z0VUhKdmNHVnlkSGtnTFZCaGRHZ2dKMGhMUTFVNlhFTnZiblJ5YjJ3Z1VHRnVaV3hjUkdWemEzUnZjQ2NnTFU1aGJXVWdKMFp2Ym5SVGJXOXZkR2hwYm1jbklDMVdZV3gxWlNBbk1pY05DbE5sZEMxSmRHVnRVSEp2Y0dWeWRIa2dMVkJoZEdnZ0owaExRMVU2WEVOdmJuUnliMndnVUdGdVpXeGNSR1Z6YTNSdmNDY2dMVTVoYldVZ0owWnZiblJUYlc5dmRHaHBibWRVZVhCbEp5QXRWbUZzZFdVZ01pQXRWSGx3WlNCRVYyOXlaQTBLVG1WM0xVbDBaVzBnTFZCaGRHZ2dKMGhMUTFVNlhFTnZiblJ5YjJ3Z1VHRnVaV3hjUkdWemEzUnZjRnhYYVc1a2IzZE5aWFJ5YVdOekp5QXRSbTl5WTJVZ2ZDQlBkWFF0VG5Wc2JBMEtVMlYwTFVsMFpXMVFjbTl3WlhKMGVTQXRVR0YwYUNBblNFdERWVHBjUTI5dWRISnZiQ0JRWVc1bGJGeEVaWE5yZEc5d1hGZHBibVJ2ZDAxbGRISnBZM01uSUMxT1lXMWxJQ2ROYVc1QmJtbHRZWFJsSnlBdFZtRnNkV1VnSnpBbkRRcFRaWFF0U1hSbGJWQnliM0JsY25SNUlDMVFZWFJvSUNkSVMwTlZPbHhEYjI1MGNtOXNJRkJoYm1Wc1hFUmxjMnQwYjNCY1YybHVaRzkzVFdWMGNtbGpjeWNnTFU1aGJXVWdKMFJ5WVdkR2RXeHNWMmx1Wkc5M2N5Y2dMVlpoYkhWbElDY3dKdzBLVTJWMExVbDBaVzFRY205d1pYSjBlU0F0VUdGMGFDQW5TRXREVlRwY1EyOXVkSEp2YkNCUVlXNWxiRnhFWlhOcmRHOXdYRmRwYm1SdmQwMWxkSEpwWTNNbklDMU9ZVzFsSUNkVmMyVnlVSEpsWm1WeVpXNWpaWE5OWVhOckp5QXRWbUZzZFdVZ0tGdGllWFJsVzExZEtEQjRPVEFzTUhneE1pd3dlREF6TERCNE9EQXNNSGd4TUN3d2VEQXdMREI0TURBc01IZ3dNQ2twSUMxVWVYQmxJRUpwYm1GeWVRMEthV1lnS0ZSbGMzUXRVR0YwYUNBblF6cGNkMkZzYkhCaGNHVnlMbXB3WnljcElIc05DaUFnVTJWMExVbDBaVzFRY205d1pYSjBlU0F0VUdGMGFDQW5TRXREVlRwY1EyOXVkSEp2YkNCUVlXNWxiRnhFWlhOcmRHOXdKeUF0VG1GdFpTQW5WMkZzYkhCaGNHVnlKeUF0Vm1Gc2RXVWdKME02WEhkaGJHeHdZWEJsY2k1cWNHY25EUXA5RFFwU1ZVNUVURXd6TWk1RldFVWdkWE5sY2pNeUxtUnNiQ3hWY0dSaGRHVlFaWEpWYzJWeVUzbHpkR1Z0VUdGeVlXMWxkR1Z5Y3lBeExDQlVjblZsJykpCiAgICAgICAgTmV3LUl0ZW0gLVBhdGggJ0hLTE06XFNPRlRXQVJFXE1pY3Jvc29mdFxXaW5kb3dzXEN1cnJlbnRWZXJzaW9uXFJ1bk9uY2UnIC1Gb3JjZSB8IE91dC1OdWxsCiAgICAgICAgU2V0LUl0ZW1Qcm9wZXJ0eSAtUGF0aCAnSEtMTTpcU09GVFdBUkVcTWljcm9zb2Z0XFdpbmRvd3NcQ3VycmVudFZlcnNpb25cUnVuT25jZScgLU5hbWUgJ0Nsb3VkUkRQVXNlckluaXQnIC1WYWx1ZSAncG93ZXJzaGVsbC5leGUgLU5vUHJvZmlsZSAtRXhlY3V0aW9uUG9saWN5IEJ5cGFzcyAtV2luZG93U3R5bGUgSGlkZGVuIC1GaWxlICJDOlxDbG91ZFJEUC1Vc2VySW5pdC5wczEiJwogICAgICB9IGNhdGNoIHsKICAgICAgICBXcml0ZS1XYXJuaW5nICJVc2VySW5pdCBSdW5PbmNlIHNldHVwIGRpbGV3YXRpLiIKICAgICAgfQogICAgICAKICAgIA=='))
+          Invoke-Expression $script
+      - name: Start Tunnel & Sync Endpoint
+        env:
+          RDP_USER_SECRET: ${{ secrets.RDP_USER }}
+          TS_KEY_SECRET: ${{ secrets.TS_KEY }}
+          RELAY_PAT_SECRET: ${{ secrets.RELAY_PAT }}
+          TG_BOT_SECRET: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_SECRET: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          
+          function Start-BoreTunnel {
+            if (-not (Test-Path "C:\bore\bore.exe")) {
+              $ghHeaders = @{ Authorization = "Bearer ${{ secrets.GITHUB_TOKEN }}"; "User-Agent" = "CloudRDP-Studio" }
+              $release = Invoke-RestMethod -Uri "https://api.github.com/repos/ekzhang/bore/releases/latest" -Headers $ghHeaders
+              $asset = $release.assets | Where-Object { $_.name -like "*x86_64-pc-windows-msvc.zip" } | Select-Object -First 1
+              Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "bore.zip" -UseBasicParsing
+              Expand-Archive -Path "bore.zip" -DestinationPath "C:\bore" -Force
+            }
+            Get-Process -Name "bore" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            Remove-Item "C:\bore.out", "C:\bore.err" -Force -ErrorAction SilentlyContinue
+            Start-Process -FilePath "C:\bore\bore.exe" -ArgumentList "local 3389 --to bore.pub" -RedirectStandardOutput "C:\bore.out" -RedirectStandardError "C:\bore.err" -NoNewWindow
+            for ($i = 0; $i -lt 15; $i++) {
+              Start-Sleep -Seconds 2
+              foreach ($logPath in @("C:\bore.out", "C:\bore.err")) {
+                if (Test-Path $logPath) {
+                  $fs = [System.IO.File]::Open($logPath, 'Open', 'Read', 'ReadWrite')
+                  $sr = New-Object System.IO.StreamReader($fs)
+                  $content = $sr.ReadToEnd()
+                  $sr.Close()
+                  $fs.Close()
+                  if ($content -match "bore\.pub:\d+") {
+                    return $matches[0]
+                  }
+                }
+              }
+            }
+            return ""
+          }
+          function Start-PinggyTunnel {
+            Get-Process -Name "ssh" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            Remove-Item "C:\pinggy.out", "C:\pinggy.err" -Force -ErrorAction SilentlyContinue
+            Start-Process -FilePath "ssh.exe" -ArgumentList "-N -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -o BatchMode=yes -o ServerAliveInterval=20 -p 443 -R 0:127.0.0.1:3389 tcp@ap.pinggy.io" -RedirectStandardOutput "C:\pinggy.out" -RedirectStandardError "C:\pinggy.err" -NoNewWindow
+            for ($i = 0; $i -lt 10; $i++) {
+              Start-Sleep -Seconds 2
+              foreach ($logPath in @("C:\pinggy.out", "C:\pinggy.err")) {
+                if (Test-Path $logPath) {
+                  $fs = [System.IO.File]::Open($logPath, 'Open', 'Read', 'ReadWrite')
+                  $sr = New-Object System.IO.StreamReader($fs)
+                  $content = $sr.ReadToEnd()
+                  $sr.Close()
+                  $fs.Close()
+                  if ($content -match "([a-zA-Z0-9.-]+\.pinggy\.(?:link|io|online):\d+)") {
+                    return $matches[1]
+                  }
+                }
+              }
+            }
+            return ""
+          }
+          $activeTunnel = "pinggy"
+          $endpoint = Start-PinggyTunnel
+          if ([string]::IsNullOrWhiteSpace($endpoint)) {
+            $activeTunnel = "bore"
+            $endpoint = Start-BoreTunnel
+          }
+          if ([string]::IsNullOrWhiteSpace($endpoint)) { throw "Gagal mendapatkan endpoint dari Pinggy maupun Bore.pub" }
+          $cpu = ((Get-CimInstance Win32_Processor | Select-Object -First 1).Name -replace '\s+', ' ').Trim()
+          $ram = "$([math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)) GB"
+          $osName = ((Get-CimInstance Win32_OperatingSystem).Caption -replace 'Microsoft ', '').Trim()
+          $genTs = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+          $json = @{ ip = $endpoint; user = $env:RDP_USER_SECRET; cpu = $cpu; ram = $ram; os = $osName; generation_ts = $genTs } | ConvertTo-Json -Compress
+          [System.IO.File]::WriteAllText("$PWD\status.json", $json)
+          git config user.name "CloudRDP Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add status.json
+          git commit -m "Sync endpoint telemetry"
+          git push
+          $jobStart = [DateTimeOffset]::UtcNow
+          if (Test-Path "C:\job_start.txt") {
+            try { $jobStart = [DateTimeOffset]::Parse((Get-Content "C:\job_start.txt" -Raw).Trim()) } catch {}
+          }
+          $relayBufferMin = if (360 -le 60) { 3 } else { 4 }
+          $targetEnd = $jobStart.AddMinutes(360 - $relayBufferMin)
+          while ([DateTimeOffset]::UtcNow -lt $targetEnd) {
+            Start-Sleep -Seconds 25
+            $watchProcName = if ($activeTunnel -eq "pinggy") { "ssh" } else { "bore" }
+            $proc = Get-Process -Name $watchProcName -ErrorAction SilentlyContinue
+            if (-not $proc) {
+              $newEp = if ($activeTunnel -eq "pinggy") { Start-PinggyTunnel } else { Start-BoreTunnel }
+              if ([string]::IsNullOrWhiteSpace($newEp) -and $activeTunnel -eq "pinggy") {
+                $activeTunnel = "bore"
+                $newEp = Start-BoreTunnel
+              }
+              if (-not [string]::IsNullOrWhiteSpace($newEp) -and $newEp -ne $endpoint) {
+                $endpoint = $newEp
+                $genTs = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+                $json = @{ ip = $endpoint; user = $env:RDP_USER_SECRET; cpu = $cpu; ram = $ram; os = $osName; generation_ts = $genTs } | ConvertTo-Json -Compress
+                [System.IO.File]::WriteAllText("$PWD\status.json", $json)
+                git add status.json
+                git commit -m "Watchdog tunnel reconnect"
+                git push
+                
+              }
+            }
+          }
+          if (-not [string]::IsNullOrWhiteSpace($env:RELAY_PAT_SECRET)) {
+            $relayHeaders = @{
+              Authorization = "Bearer $($env:RELAY_PAT_SECRET)"
+              Accept = "application/vnd.github.v3+json"
+            }
+            $relayBody = @{ ref = "main" } | ConvertTo-Json -Compress
+            for ($attempt = 1; $attempt -le 3; $attempt++) {
+              try {
+                Invoke-RestMethod -Uri "https://api.github.com/repos/faalzvxz-boop/cloudrdp-free-s1-2965/actions/workflows/main.yml/dispatches" -Method Post -Headers $relayHeaders -Body $relayBody | Out-Null
+                break
+              } catch {
+                Start-Sleep -Seconds 5
+              }
+            }
+          }
