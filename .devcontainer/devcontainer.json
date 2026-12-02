@@ -1,0 +1,22 @@
+{
+  "name": "CloudRDP Singapore Desktop",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "changeme",
+      "webPort": "6080",
+      "vncPort": "5901"
+    }
+  },
+  "forwardPorts": [
+    6080
+  ],
+  "portsAttributes": {
+    "6080": {
+      "label": "Desktop Browser Singapore",
+      "onAutoForward": "silent",
+      "visibility": "private"
+    }
+  },
+  "postStartCommand": "bash -c 'if [ -n \"$CODESPACE_VNC_PASS\" ]; then mkdir -p ~/.vnc && echo \"$CODESPACE_VNC_PASS\" | vncpasswd -f > ~/.vnc/passwd && chmod 600 ~/.vnc/passwd && pkill -f websockify || true && nohup /usr/local/share/desktop-init.sh >/tmp/desktop.log 2>&1 & fi'"
+}
